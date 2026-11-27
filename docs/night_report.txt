@@ -1,0 +1,21 @@
+The Last Lighthouse balance report. KEEPER: the reference keeper (scripts/game/keeper_pilot.gd). SLOW: the same keeper reacting about four times more slowly. NO BOOST: never holds BEAM. STILL: the lamp left pointing north.
+
+ROUTES: the narrowest gap between a ship on course and a reef is 1.8 m
+
+  First Watch     WON   brought home 2 of 2 (need 1)  78 s  wrecks: none
+  Fog Bank        WON   brought home 2 of 3 (need 2)  75 s  wrecks: Coal Barge Twelve (dark 0 s)
+  The Offer       WON   brought home 2 of 3 (need 2)  69 s  wrecks: The Grey Gull (dark 0 s)
+  Crosswinds      WON   brought home 4 of 4 (need 3)  95 s  wrecks: none
+  Two Flares      WON   brought home 4 of 4 (need 3)  117 s  wrecks: none
+  The Admiral     lost  brought home 1 of 4 (need 3)  107 s  wrecks: Admiral Hale (dark 0 s), The Grey Gull (dark 0 s), The Merry Wren (dark 0 s)
+  The Last Night  WON   brought home 5 of 6 (need 5)  115 s  wrecks: The Grey Gull (dark 0 s)
+SUMMARY KEEPER: 6 of 7 nights won  [n1 2/2  n2 2/3  n3 2/3  n4 4/4  n5 4/4  n6 1/4x  n7 5/6]
+SUMMARY KEEPER, FULL GEAR: 7 of 7 nights won  [n1 2/2  n2 2/3  n3 3/3  n4 4/4  n5 4/4  n6 4/4  n7 5/6]
+SUMMARY SLOW: 6 of 7 nights won  [n1 2/2  n2 2/3  n3 2/3  n4 4/4  n5 4/4  n6 1/4x  n7 5/6]
+SUMMARY NO BOOST: 2 of 7 nights won  [n1 2/2  n2 1/3x  n3 1/3x  n4 2/4x  n5 3/4  n6 1/4x  n7 4/6x]
+SUMMARY STILL: 1 of 7 nights won  [n1 1/2  n2 0/3x  n3 0/3x  n4 1/4x  n5 2/4x  n6 0/4x  n7 3/6x]
+
+SUMMARY CAMPAIGN (refuse the Gull): FINISHED after 7 nights; ending quiet; lens 2, tank 2, 189 coins left  [n1 2/2  n2 2/3  n3 3/3  n4 4/4  n5 4/4  n6 4/4  n7 5/6]
+SUMMARY CAMPAIGN (accept the Gull): FINISHED after 7 nights; ending smuggler; lens 2, tank 2, 229 coins left  [n1 2/2  n2 2/3  n3 3/3  n4 4/4  n5 4/4  n6 4/4  n7 5/6]
+
+RESULT: the reference keeper finishes the story both ways, wins every night with full gear, and a still lamp does not

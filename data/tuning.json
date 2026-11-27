@@ -1,0 +1,78 @@
+{
+ "_comment": "Numbers not tied to one night. The sea is 100 m wide and 170 m tall; x grows east, y grows south (towards the lighthouse). The lamp sits on the rock at the bottom. Angles are degrees from straight up (north), positive turning east.",
+ "world": {
+  "width": 100.0,
+  "height": 170.0,
+  "lamp": [
+   50.0,
+   156.0
+  ],
+  "harbors": {
+   "west": [
+    9.0,
+    151.0
+   ],
+   "east": [
+    91.0,
+    151.0
+   ]
+  }
+ },
+ "beam": {
+  "range": 125.0,
+  "boost_range": 168.0,
+  "half_angle": 10.0,
+  "boost_half_angle": 13.0,
+  "max_angle": 82.0,
+  "turn_speed": 260.0,
+  "drag_degrees_per_point": 0.42
+ },
+ "lens": {
+  "half_angle": [
+   10.0,
+   13.0,
+   16.0
+  ],
+  "costs": [
+   40,
+   90
+  ],
+  "names": [
+   "Old lens",
+   "Polished lens",
+   "Fresnel lens"
+  ]
+ },
+ "tank": {
+  "seconds": [
+   10.0,
+   15.0,
+   20.0
+  ],
+  "costs": [
+   30,
+   80
+  ],
+  "names": [
+   "Oil can",
+   "Oil drum",
+   "Keeper's tank"
+  ]
+ },
+ "fuel_regen": 0.12,
+ "ship": {
+  "radius": 1.6,
+  "dark_speed": 0.5,
+  "drift": 1.25,
+  "correct": 2.6,
+  "max_drift": 15.0,
+  "flare_every": 6.0,
+  "warn_secs": 2.0
+ },
+ "fog_speed": 0.6,
+ "retry_keeps": "Diary pages, upgrades and coins are never lost: a failed night is simply tried again.",
+ "coins": {
+  "ship": 6,
+  "traveler": 10
+ }
+}

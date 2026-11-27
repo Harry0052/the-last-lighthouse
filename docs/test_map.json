@@ -1,0 +1,59 @@
+{
+	"title": "The Last Lighthouse",
+	"sweeps": [
+		{"label": "Every route clears every reef when a ship is on course", "file": "docs/night_report.txt", "prefixes": ["ROUTES:"], "ok_pattern": "is [1-9]"},
+		{"label": "The reference keeper plays the story, refusing the Gull", "file": "docs/night_report.txt", "prefixes": ["SUMMARY CAMPAIGN (refuse"], "ok_pattern": "FINISHED"},
+		{"label": "The reference keeper plays the story, accepting the Gull", "file": "docs/night_report.txt", "prefixes": ["SUMMARY CAMPAIGN (accept"], "ok_pattern": "FINISHED"},
+		{"label": "A lamp left still must not win", "file": "docs/night_report.txt", "prefixes": ["SUMMARY STILL"], "ok_pattern": "^SUMMARY STILL: [01] of"},
+		{"label": "Balance report result", "file": "docs/night_report.txt", "prefixes": ["RESULT:"], "ok_pattern": "a still lamp does not"}
+	],
+	"blueprint": [
+		{"id": "T01", "text": "Light cone hit test matches render.",
+			"tests": ["test_night.gd::test_t01_light_cone_hit_test_matches_the_drawn_polygon", "test_night.gd::test_t01_the_screen_draws_the_rules_polygon"],
+			"bot": ["the drag turned the beam onto the Wren", "a tap points the beam at the spot"]},
+		{"id": "T02", "text": "Ship speed freezes in pause.",
+			"tests": ["test_flow.gd::test_full_screen_flow_and_state_machine"],
+			"bot": ["1.5 s behind the pause menu: the barge has not moved", "after Resume the barge sails on", "backgrounding the app pauses the night"]},
+		{"id": "T03", "text": "Rescue counted once.",
+			"tests": ["test_night.gd::test_t03_a_rescue_is_counted_once", "test_night.gd::test_random_play_never_breaks_the_rules", "test_flow.gd::test_full_screen_flow_and_state_machine"],
+			"bot": ["First Watch won"]},
+		{"id": "T04", "text": "Diary flags survive restart.",
+			"tests": ["test_flow.gd::test_full_screen_flow_and_state_machine", "test_night.gd::test_diary_pages_and_endings_follow_what_happened", "test_night.gd::test_a_damaged_save_is_repaired"],
+			"bot": ["and it is saved", "the choice is saved at once", "seven diary pages on disk"]},
+		{"id": "T05", "text": "Ship collision feedback is not arbitrary.",
+			"tests": ["test_night.gd::test_t05_every_wreck_is_warned_and_explained", "test_night.gd::test_t05_a_lit_ship_on_course_never_hits_a_reef"],
+			"bot": []},
+		{"id": "T06", "text": "Minimum brightness accessibility toggle.",
+			"how": "Measured on real rendered pixels: with Brighter sea on, a ship left in the dark is drawn brighter and stands out from the sea at least as well; the setting is offered in Settings and kept in the save.",
+			"tests": ["test_flow.gd::test_full_screen_flow_and_state_machine"],
+			"bot": ["the settings offer Brighter sea", "Brighter sea makes a dark ship brighter on screen", "and stands it out from the sea at least as well"]}
+	],
+	"matrix": [
+		{"case": "Cold start", "tests": ["test_flow.gd::test_full_screen_flow_and_state_machine"], "bot": ["a new player is offered PLAY"]},
+		{"case": "First tutorial", "bot": ["a first visit starts in TUTORIAL state", "the guide shows how to turn the beam", "touch 3: holding BEAM", "from the briefing to the Wren in the light", "tutorial completion is saved"]},
+		{"case": "Interruption / phone call", "how": "Simulated: the OS 'application paused' notification is sent in the middle of a night. A real call needs a device.", "bot": ["backgrounding the app pauses the night"]},
+		{"case": "App background then resume", "bot": ["backgrounding the app pauses the night", "the save holds the keeper as at the lamp's lighting"], "tests": ["test_kit.gd::test_flush_saves_every_change_even_without_commit", "test_flow.gd::test_full_screen_flow_and_state_machine"]},
+		{"case": "Rapid double tapping", "how": "A night pays once however often it is finished; the choice is made once; random presses are part of the soak.", "tests": ["test_night.gd::test_t03_a_rescue_is_counted_once", "test_night.gd::test_the_choice_is_made_once_and_shapes_the_story"], "soak": true},
+		{"case": "Swipe off-screen", "how": "A drag past the edge of the screen turns the beam only as far as the sea allows (the angle is limited); the soak drags touches past the edges of the screen.", "tests": ["test_night.gd::test_the_beam_turns_and_boosting_burns_oil"], "soak": true},
+		{"case": "Orientation / aspect mismatch", "how": "Portrait is locked in the project settings; the sea is fitted between the bars from 9:16 phones to a 3:4 tablet.", "sizes": 4},
+		{"case": "30 fps vs 60 fps", "how": "Each night is stepped at a fixed 1/60 s whatever the frame rate (kit SimClock).", "tests": ["test_night.gd::test_t03_a_rescue_is_counted_once"]},
+		{"case": "Mute and reduced motion", "tests": ["test_kit.gd::test_music_and_sound_volumes_are_independent_and_can_mute", "test_kit.gd::test_reduce_motion_switch_disables_slow_motion"], "bot": ["reduce-motion toggle switches on", "dragging the SFX slider lowers the volume"]},
+		{"case": "No connectivity", "how": "No script uses a network API and the Android export requests no network permission.", "tests": ["test_kit.gd::test_game_needs_no_network"]},
+		{"case": "Invalid save file", "tests": ["test_save_store.gd::test_corrupt_main_file_recovers_from_backup", "test_save_store.gd::test_unreadable_save_resets_to_defaults_without_crashing", "test_save_store.gd::test_invalid_fields_are_repaired_field_by_field", "test_night.gd::test_a_damaged_save_is_repaired"]},
+		{"case": "Full replay / reset", "tests": ["test_kit.gd::test_reset_progress_clears_progress_but_keeps_settings", "test_flow.gd::test_full_screen_flow_and_state_machine"]},
+		{"case": "Completion twice in one frame", "how": "Finishing a night a second time pays nothing; banking the same watch again pays nothing.", "tests": ["test_night.gd::test_t03_a_rescue_is_counted_once", "test_flow.gd::test_full_screen_flow_and_state_machine"]},
+		{"case": "Launch on small screen", "bot_label": "360x640"},
+		{"case": "Larger text", "large_text": true, "tests": ["test_kit.gd::test_larger_text_scales_fonts"]},
+		{"case": "Random stress", "how": "Extra to the blueprint's list: twenty nights of random aiming, boosting and upgrading, checking oil, the beam's limits, one rescue event per ship home, every ship accounted for, and a sound save.", "tests": ["test_night.gd::test_random_play_never_breaks_the_rules"]},
+		{"case": "Too dark to play (blueprint risk)", "how": "The Brighter sea setting, measured on real pixels; warnings drawn as shapes; flares from every ship in the dark.", "bot": ["Brighter sea makes a dark ship brighter on screen"]},
+		{"case": "Unclear rescue strategy (blueprint risk)", "how": "Each ship's course is drawn as a dotted line; the briefing names the wind; the result explains each loss; the reference keeper finishes the story both ways while a still lamp cannot win.", "tests": ["test_night.gd::test_diary_pages_and_endings_follow_what_happened"], "bot": ["the story is complete"]}
+	],
+	"not_tested": [
+		"Play on a physical phone, indoors and outdoors, and watching new players.",
+		"Two-finger play (drag and BEAM) on real glass.",
+		"Sound by ear. Levels, lengths and the loop seams were checked numerically only.",
+		"iOS export (needs macOS and Xcode) and release-signed Android builds.",
+		"The web build was exported but not opened in a browser for this report.",
+		"Device rotation, incoming calls and low-memory kills on real hardware (the app-pause path was simulated)."
+	]
+}

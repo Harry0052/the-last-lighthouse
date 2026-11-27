@@ -1,0 +1,911 @@
+{
+ "_comment": "Seven nights. wind: +1 blows east, -1 west - an unlit ship drifts with it. reefs: [x, y, radius]. fog: [x, y, radius] patches that drift with the wind; a ship inside fog is seen only in a boosted beam. ships: a traveller id (ships.json) or a generic kind with a name; route waypoints from the open sea to a harbour mouth; start: seconds into the night. need: ships to bring in to win the night.",
+ "nights": [
+  {
+   "id": "n1",
+   "name": "First Watch",
+   "wind": 1,
+   "need": 1,
+   "coins_win": 15,
+   "intro": "Your first night as keeper. A fishing boat has lost its lamp. Drag to turn the beam towards her.",
+   "reefs": [
+    [
+     31,
+     100,
+     4
+    ]
+   ],
+   "fog": [],
+   "ships": [
+    {
+     "traveler": "wren",
+     "start": 1.0,
+     "route": [
+      [
+       28,
+       -4
+      ],
+      [
+       30,
+       40
+      ],
+      [
+       24,
+       85
+      ],
+      [
+       16,
+       125
+      ],
+      [
+       9,
+       151
+      ]
+     ]
+    },
+    {
+     "kind": "barge",
+     "name": "Coal Barge Nine",
+     "start": 24.0,
+     "route": [
+      [
+       72,
+       -4
+      ],
+      [
+       70,
+       45
+      ],
+      [
+       76,
+       95
+      ],
+      [
+       85,
+       130
+      ],
+      [
+       91,
+       151
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "n2",
+   "name": "Fog Bank",
+   "wind": -1,
+   "need": 2,
+   "coins_win": 20,
+   "intro": "Fog tonight. A ship in the fog only shows in a strong beam: hold BEAM to burn through.",
+   "reefs": [
+    [
+     30,
+     92,
+     4.5
+    ],
+    [
+     70,
+     62,
+     4
+    ],
+    [
+     8,
+     50,
+     4
+    ]
+   ],
+   "fog": [
+    [
+     50,
+     60,
+     22
+    ],
+    [
+     30,
+     105,
+     16
+    ]
+   ],
+   "ships": [
+    {
+     "traveler": "juniper",
+     "start": 2.0,
+     "route": [
+      [
+       60,
+       -4
+      ],
+      [
+       56,
+       50
+      ],
+      [
+       40,
+       95
+      ],
+      [
+       22,
+       130
+      ],
+      [
+       9,
+       151
+      ]
+     ]
+    },
+    {
+     "kind": "trawler",
+     "name": "Trawler Kittiwake",
+     "start": 18.0,
+     "route": [
+      [
+       85,
+       -4
+      ],
+      [
+       80,
+       50
+      ],
+      [
+       84,
+       100
+      ],
+      [
+       88,
+       135
+      ],
+      [
+       91,
+       151
+      ]
+     ]
+    },
+    {
+     "kind": "barge",
+     "name": "Coal Barge Twelve",
+     "start": 40.0,
+     "route": [
+      [
+       15,
+       -4
+      ],
+      [
+       18,
+       45
+      ],
+      [
+       14,
+       95
+      ],
+      [
+       10,
+       130
+      ],
+      [
+       9,
+       151
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "n3",
+   "name": "The Offer",
+   "wind": 1,
+   "need": 2,
+   "coins_win": 25,
+   "choice": "deal",
+   "intro": "A family ferry is due, and the Grey Gull is out there somewhere.",
+   "reefs": [
+    [
+     86,
+     88,
+     4.5
+    ],
+    [
+     40,
+     104,
+     4.5
+    ],
+    [
+     50,
+     52,
+     4
+    ],
+    [
+     72,
+     60,
+     3.5
+    ]
+   ],
+   "fog": [
+    [
+     70,
+     70,
+     18
+    ]
+   ],
+   "ships": [
+    {
+     "traveler": "lantern",
+     "start": 2.0,
+     "route": [
+      [
+       35,
+       -4
+      ],
+      [
+       40,
+       50
+      ],
+      [
+       30,
+       100
+      ],
+      [
+       18,
+       135
+      ],
+      [
+       9,
+       151
+      ]
+     ]
+    },
+    {
+     "traveler": "grey_gull",
+     "start": 6.0,
+     "route": [
+      [
+       90,
+       -4
+      ],
+      [
+       86,
+       40
+      ],
+      [
+       76,
+       90
+      ],
+      [
+       84,
+       130
+      ],
+      [
+       91,
+       151
+      ]
+     ]
+    },
+    {
+     "kind": "fishing",
+     "name": "Fishing Boat Puffin",
+     "start": 30.0,
+     "route": [
+      [
+       55,
+       -4
+      ],
+      [
+       60,
+       40
+      ],
+      [
+       68,
+       90
+      ],
+      [
+       86,
+       135
+      ],
+      [
+       91,
+       151
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "n4",
+   "name": "Crosswinds",
+   "wind": -1,
+   "need": 3,
+   "coins_win": 30,
+   "intro": "A busy night and a hard westerly. Four boats, and a lone sailor among them.",
+   "reefs": [
+    [
+     40,
+     88,
+     4
+    ],
+    [
+     18,
+     48,
+     4
+    ],
+    [
+     79,
+     75,
+     4
+    ],
+    [
+     59,
+     110,
+     4
+    ]
+   ],
+   "fog": [],
+   "ships": [
+    {
+     "traveler": "seabird",
+     "start": 2.0,
+     "route": [
+      [
+       70,
+       -4
+      ],
+      [
+       62,
+       45
+      ],
+      [
+       50,
+       90
+      ],
+      [
+       30,
+       125
+      ],
+      [
+       9,
+       151
+      ]
+     ]
+    },
+    {
+     "kind": "trawler",
+     "name": "Trawler Dunlin",
+     "start": 10.0,
+     "route": [
+      [
+       20,
+       -4
+      ],
+      [
+       28,
+       50
+      ],
+      [
+       22,
+       100
+      ],
+      [
+       14,
+       135
+      ],
+      [
+       9,
+       151
+      ]
+     ]
+    },
+    {
+     "kind": "barge",
+     "name": "Coal Barge Nine",
+     "start": 30.0,
+     "route": [
+      [
+       95,
+       -4
+      ],
+      [
+       88,
+       50
+      ],
+      [
+       90,
+       100
+      ],
+      [
+       91,
+       151
+      ]
+     ]
+    },
+    {
+     "kind": "fishing",
+     "name": "Fishing Boat Tern",
+     "start": 55.0,
+     "route": [
+      [
+       45,
+       -4
+      ],
+      [
+       50,
+       40
+      ],
+      [
+       62,
+       90
+      ],
+      [
+       80,
+       130
+      ],
+      [
+       91,
+       151
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "n5",
+   "name": "Two Flares",
+   "wind": 1,
+   "need": 3,
+   "coins_win": 35,
+   "intro": "Two flares at once, on opposite sides of the bay. One beam. Choose well.",
+   "reefs": [
+    [
+     27,
+     62,
+     4
+    ],
+    [
+     94,
+     100,
+     4
+    ],
+    [
+     48,
+     100,
+     4
+    ],
+    [
+     67,
+     70,
+     3.5
+    ]
+   ],
+   "fog": [
+    [
+     25,
+     60,
+     20
+    ],
+    [
+     75,
+     60,
+     20
+    ]
+   ],
+   "ships": [
+    {
+     "traveler": "juniper",
+     "start": 3.0,
+     "route": [
+      [
+       12,
+       -4
+      ],
+      [
+       18,
+       50
+      ],
+      [
+       14,
+       100
+      ],
+      [
+       9,
+       151
+      ]
+     ]
+    },
+    {
+     "traveler": "lantern",
+     "start": 3.0,
+     "route": [
+      [
+       88,
+       -4
+      ],
+      [
+       80,
+       45
+      ],
+      [
+       84,
+       100
+      ],
+      [
+       91,
+       151
+      ]
+     ]
+    },
+    {
+     "kind": "trawler",
+     "name": "Trawler Skua",
+     "start": 35.0,
+     "route": [
+      [
+       50,
+       -4
+      ],
+      [
+       48,
+       60
+      ],
+      [
+       34,
+       110
+      ],
+      [
+       9,
+       151
+      ]
+     ]
+    },
+    {
+     "kind": "barge",
+     "name": "Coal Barge Twelve",
+     "start": 60.0,
+     "route": [
+      [
+       55,
+       -4
+      ],
+      [
+       56,
+       60
+      ],
+      [
+       66,
+       110
+      ],
+      [
+       91,
+       151
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "n6",
+   "name": "The Admiral",
+   "wind": -1,
+   "need": 3,
+   "coins_win": 40,
+   "intro": "An old friend of the last keeper is coming to see the light. So is the Grey Gull.",
+   "reefs": [
+    [
+     40,
+     100,
+     4
+    ],
+    [
+     74,
+     52,
+     4
+    ],
+    [
+     12,
+     52,
+     4.5
+    ],
+    [
+     68,
+     88,
+     4
+    ]
+   ],
+   "fog": [
+    [
+     50,
+     80,
+     24
+    ]
+   ],
+   "ships": [
+    {
+     "traveler": "admiral",
+     "start": 2.0,
+     "route": [
+      [
+       50,
+       -4
+      ],
+      [
+       46,
+       50
+      ],
+      [
+       52,
+       100
+      ],
+      [
+       30,
+       135
+      ],
+      [
+       9,
+       151
+      ]
+     ]
+    },
+    {
+     "traveler": "grey_gull",
+     "start": 15.0,
+     "route": [
+      [
+       92,
+       -4
+      ],
+      [
+       84,
+       50
+      ],
+      [
+       78,
+       100
+      ],
+      [
+       91,
+       151
+      ]
+     ]
+    },
+    {
+     "traveler": "wren",
+     "start": 35.0,
+     "route": [
+      [
+       10,
+       -4
+      ],
+      [
+       22,
+       50
+      ],
+      [
+       20,
+       100
+      ],
+      [
+       9,
+       151
+      ]
+     ]
+    },
+    {
+     "kind": "trawler",
+     "name": "Trawler Kittiwake",
+     "start": 60.0,
+     "route": [
+      [
+       86,
+       -4
+      ],
+      [
+       86,
+       60
+      ],
+      [
+       72,
+       110
+      ],
+      [
+       91,
+       151
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "n7",
+   "name": "The Last Night",
+   "wind": 1,
+   "need": 5,
+   "coins_win": 60,
+   "intro": "Every traveller you have met is out tonight. Bring them home.",
+   "reefs": [
+    [
+     29.5,
+     74,
+     3
+    ],
+    [
+     40,
+     102,
+     4
+    ],
+    [
+     87,
+     60,
+     4
+    ],
+    [
+     58,
+     112,
+     4
+    ],
+    [
+     94,
+     110,
+     4
+    ],
+    [
+     50,
+     82,
+     4
+    ],
+    [
+     12.5,
+     40,
+     3
+    ]
+   ],
+   "fog": [
+    [
+     30,
+     50,
+     18
+    ],
+    [
+     70,
+     90,
+     18
+    ]
+   ],
+   "ships": [
+    {
+     "traveler": "wren",
+     "start": 2.0,
+     "route": [
+      [
+       20,
+       -4
+      ],
+      [
+       24,
+       60
+      ],
+      [
+       16,
+       110
+      ],
+      [
+       9,
+       151
+      ]
+     ]
+    },
+    {
+     "traveler": "juniper",
+     "start": 14.0,
+     "route": [
+      [
+       45,
+       -4
+      ],
+      [
+       42,
+       50
+      ],
+      [
+       30,
+       100
+      ],
+      [
+       9,
+       151
+      ]
+     ]
+    },
+    {
+     "traveler": "lantern",
+     "start": 26.0,
+     "route": [
+      [
+       80,
+       -4
+      ],
+      [
+       76,
+       50
+      ],
+      [
+       80,
+       100
+      ],
+      [
+       91,
+       151
+      ]
+     ]
+    },
+    {
+     "traveler": "seabird",
+     "start": 44.0,
+     "route": [
+      [
+       60,
+       -4
+      ],
+      [
+       62,
+       50
+      ],
+      [
+       56,
+       100
+      ],
+      [
+       30,
+       135
+      ],
+      [
+       9,
+       151
+      ]
+     ]
+    },
+    {
+     "traveler": "admiral",
+     "start": 62.0,
+     "route": [
+      [
+       97,
+       -4
+      ],
+      [
+       97,
+       60
+      ],
+      [
+       86,
+       110
+      ],
+      [
+       91,
+       151
+      ]
+     ]
+    },
+    {
+     "traveler": "grey_gull",
+     "start": 80.0,
+     "route": [
+      [
+       4,
+       -4
+      ],
+      [
+       6,
+       60
+      ],
+      [
+       5,
+       120
+      ],
+      [
+       9,
+       151
+      ]
+     ]
+    }
+   ]
+  }
+ ]
+}

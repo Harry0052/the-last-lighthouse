@@ -1,0 +1,50 @@
+{
+ "_comment": "Vessel kinds (how they look and how fast they go when lit, in m/s) and the six travellers whose stories run through the nights. Generic vessels use only a kind and a name.",
+ "kinds": {
+  "fishing": {"name": "fishing boat", "speed": 5.0, "size": 1.0, "sail": true},
+  "postboat": {"name": "post boat", "speed": 5.4, "size": 1.0, "sail": false},
+  "schooner": {"name": "schooner", "speed": 4.4, "size": 1.35, "sail": true},
+  "ferry": {"name": "ferry", "speed": 3.6, "size": 1.5, "sail": false},
+  "yacht": {"name": "yacht", "speed": 5.2, "size": 0.9, "sail": true},
+  "cutter": {"name": "cutter", "speed": 4.2, "size": 1.25, "sail": true},
+  "barge": {"name": "coal barge", "speed": 3.4, "size": 1.3, "sail": false},
+  "trawler": {"name": "trawler", "speed": 4.0, "size": 1.15, "sail": false}
+ },
+ "travelers": [
+  {"id": "wren", "name": "The Merry Wren", "kind": "fishing", "who": "Two sisters, Maud and Effie, who fish the north banks.",
+   "signal": "Wren to lighthouse! Our lamp's blown out and we can't see the rocks. Light us home?",
+   "thanks": "Wren here - we see the harbour! Maud says she owes you a pie. Effie says two.",
+   "wreck": "The Wren scraped the rocks. The sisters rowed ashore, soaked and furious, but safe.",
+   "page": "Maud steers, Effie argues with the fish. They have never missed a Sunday on the north banks."},
+  {"id": "juniper", "name": "Post Boat Juniper", "kind": "postboat", "who": "Old Pell, who has carried the island's letters for forty years.",
+   "signal": "Juniper calling. Fog's thick as porridge and I've a sack of letters that can't get wet.",
+   "thanks": "Pell on the Juniper. Letters dry, boat dry, me mostly dry. There's one in here for you, keeper.",
+   "wreck": "The Juniper ran aground. Pell waded ashore holding the mail sack over his head.",
+   "page": "Pell has never read a letter that wasn't his. He says he can tell good news by its weight."},
+  {"id": "grey_gull", "name": "The Grey Gull", "kind": "schooner", "who": "A schooner that sails without lights and pays in cash.",
+   "signal": "Gull here. You know what we asked. Do as you think best, keeper.",
+   "thanks": "Gull. We're in. ...Thank you. We won't forget it.",
+   "wreck": "The Grey Gull struck the shoal. Her crew slipped away in a dinghy before dawn.",
+   "page": "Nobody on the island will say what the Gull carries. Everybody on the island buys some."},
+  {"id": "lantern", "name": "The Lantern Ferry", "kind": "ferry", "who": "The Ostrowski family, moving to the island with a piano.",
+   "signal": "Ferry Lantern to the light: we've a family aboard and a piano lashed to the deck. Please - guide us in slowly.",
+   "thanks": "Lantern here. The little one wants to know if you're a wizard. We told her yes.",
+   "wreck": "The Lantern touched the rocks. Everyone is safe; the piano now lives on the reef.",
+   "page": "The Ostrowskis are opening a music shop above the bakery. The piano was the whole plan."},
+  {"id": "seabird", "name": "Seabird", "kind": "yacht", "who": "Ines Varga, two hundred days into sailing round the world alone.",
+   "signal": "Seabird, solo, rudder damaged. I can steer a little. I just need to see.",
+   "thanks": "Ines on Seabird. First harbour light in a month. I think I'm going to cry. Don't tell anyone.",
+   "wreck": "Seabird grounded on the bar. Ines walked ashore at low tide carrying her logbook.",
+   "page": "Ines keeps a log in three colours: blue for weather, black for repairs, red for kindness."},
+  {"id": "admiral", "name": "Admiral Hale", "kind": "cutter", "who": "The last keeper's oldest friend, coming to see the light one more time.",
+   "signal": "Hale here, keeper. I sailed these channels with your predecessor. Let's see if you're half as good.",
+   "thanks": "Hale. ...Half as good? You'll do, keeper. You'll do very well.",
+   "wreck": "Admiral Hale's cutter grounded. He laughed, said it happened to the best, and waded in.",
+   "page": "Hale and the old keeper wrote to each other every winter for fifty years, about nothing at all."}
+ ],
+ "generic": {
+  "signal": ["Cargo inbound, lighthouse - steady beam please.", "Small boat out here, can't see the channel.", "Inbound for the harbour, the storm took our lamp.", "Requesting a light, keeper."],
+  "thanks": ["Safe in. Much obliged, keeper.", "In the harbour. Thank you!", "Tied up and dry. Good light tonight.", "Made it. Thanks, lighthouse."],
+  "wreck": ["Ran onto the rocks. The crew are ashore and safe.", "Aground on the reef. Nobody hurt, but the cargo's gone."]
+ }
+}

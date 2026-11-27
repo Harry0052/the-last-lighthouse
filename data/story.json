@@ -1,0 +1,38 @@
+{
+ "_comment": "The moral choice, the diary pages and the endings. A diary page is written the first time a night is won: the first entry for that night whose conditions all hold is the one kept. Conditions: rescued (all of these ship ids were brought in), missed (all of these were not), deal (the choice made), all (every ship that night was brought in).",
+ "choices": {
+  "deal": {"title": "A voice on the radio",
+   "text": "\"Evening, keeper. This is the Grey Gull. We'd take it kindly if your light stayed off our hull tonight. Nobody needs to see what we carry. There's 40 in it for the lamp oil.\"",
+   "options": [
+    {"id": "refuse", "label": "Keep watch as always", "result": "\"Suit yourself, keeper.\" The Gull will need your light like anyone else."},
+    {"id": "accept", "label": "Look the other way", "coins": 40, "result": "\"Knew you were sensible.\" The Gull knows these reefs; she'll slip in by herself, unlit."}
+   ]}
+ },
+ "diary": [
+  {"night": "n1", "id": "n1_all", "all": true, "text": "First night. The Merry Wren came in close enough to hear the sisters arguing about whose fault the lamp was. The coal barge followed her in like a sleepy dog. I think I'm going to like this."},
+  {"night": "n1", "id": "n1_wren", "rescued": ["wren"], "text": "First night. The Merry Wren came home; the sisters left a pie on the step before dawn. The barge found the rocks without me. I'll be quicker."},
+  {"night": "n1", "id": "n1_other", "text": "First night. I lost the Wren to the reef - the sisters are fine, but the boat is not. They still left a pie. I don't deserve it."},
+  {"night": "n2", "id": "n2_juniper", "rescued": ["juniper"], "text": "Fog like wet wool. Old Pell brought the post through it and handed up a letter addressed simply 'The Keeper'. It's from the last one. It says: 'Mind the west reef. And eat properly.'"},
+  {"night": "n2", "id": "n2_other", "text": "Fog like wet wool. Pell's post boat grounded, and the letters went for a swim. One came ashore addressed 'The Keeper'. The ink had run. I'll never know what it said."},
+  {"night": "n3", "id": "n3_refuse_all", "deal": "refuse", "all": true, "text": "The Grey Gull asked me to look away. I didn't. I lit her in with the ferry and the fishing boat, and her captain called me sensible through gritted teeth. The Ostrowskis' piano is on the quay. Somebody played it at midnight."},
+  {"night": "n3", "id": "n3_refuse", "deal": "refuse", "text": "The Grey Gull asked me to look away. I didn't. Not every boat came in, but every boat that came in, I saw. That feels like the job."},
+  {"night": "n3", "id": "n3_accept_ferry", "deal": "accept", "rescued": ["lantern"], "text": "I took the Gull's money and kept my beam off her. She slid past in the dark, and I watched the ferry instead. The lamp oil smells the same, whoever paid for it. I keep telling myself that."},
+  {"night": "n3", "id": "n3_accept", "deal": "accept", "text": "I took the Gull's money. The ferry struck while I was busy not looking. Everyone is safe. The piano is on the reef. I can hear it when the tide turns."},
+  {"night": "n4", "id": "n4_seabird", "rescued": ["seabird"], "text": "Ines Varga came in on a broken rudder after two hundred days alone. She asked for the date, then for toast, then slept for a day. Her logbook has a red entry for tonight."},
+  {"night": "n4", "id": "n4_other", "text": "A hard westerly. Seabird grounded on the bar and Ines walked ashore at low tide, logbook held high. She says it's a red-ink night anyway: someone tried."},
+  {"night": "n5", "id": "n5_both", "rescued": ["juniper", "lantern"], "text": "Two flares, two sides of the bay, one beam. I swung it back and forth like a mad thing and somehow they both came in. Pell says he's never seen a light dance like it."},
+  {"night": "n5", "id": "n5_juniper", "rescued": ["juniper"], "text": "Two flares. I chose the post boat. The ferry touched the rocks - safe, but shaken. Mrs Ostrowski brought me tea anyway and said nobody can be in two places. I wish I could."},
+  {"night": "n5", "id": "n5_lantern", "rescued": ["lantern"], "text": "Two flares. I chose the ferry, with the children aboard. Pell's boat went aground in the fog. He says he'd have chosen the same. He's lying, kindly."},
+  {"night": "n5", "id": "n5_other", "text": "Two flares, and I couldn't hold either. Everyone is safe. Nobody blames me. I blame me."},
+  {"night": "n6", "id": "n6_admiral_refuse", "rescued": ["admiral"], "deal": "refuse", "text": "Admiral Hale came in under my beam and stood on the quay looking up at the lamp for a long time. 'He'd have liked you,' he said. 'He never took the Gull's money either.'"},
+  {"night": "n6", "id": "n6_admiral_accept", "rescued": ["admiral"], "deal": "accept", "text": "Admiral Hale came in under my beam. He'd heard about the Gull. 'The old keeper took their money once,' he said. 'Hated himself for a month. Then bought a better lens with it.'"},
+  {"night": "n6", "id": "n6_other", "text": "Admiral Hale's cutter grounded in the fog. He laughed it off. 'Happened to your predecessor twice,' he said. 'Don't tell him I told you.' He forgets, sometimes, that the old keeper is gone."},
+  {"night": "n7", "id": "n7_all", "all": true, "text": "Every one of them, home: the Wren, the Juniper, the Lantern, Seabird, the Admiral, even the Gull. The whole harbour was lit up and someone was playing the piano on the quay. The lamp can rest a while. So can I."},
+  {"night": "n7", "id": "n7_most", "text": "The last night of the storm season. Most of them came home. The harbour lights are on, and the piano is playing, and the sea is finally quiet."}
+ ],
+ "endings": [
+  {"id": "keeper", "deal": "refuse", "all": true, "title": "The Keeper's Light", "text": "You never looked away, and on the last night every traveller came home. The island paints your lamp room gold. Ines writes it in red ink."},
+  {"id": "smuggler", "deal": "accept", "title": "The Smuggler's Friend", "text": "The Grey Gull's crew drink to you in every harbour on the coast. Your lamp burns brightly on their oil. Some nights you wonder what was in the hold."},
+  {"id": "quiet", "title": "A Quiet Sea", "text": "The storms have passed. Not every boat came home, but every boat had a light to steer by. That was the promise, and you kept it."}
+ ]
+}
